@@ -2,14 +2,22 @@
 interface TownResult {
   nazwa: string
   woj: string
-  wojewodztwo: string
+  region: string
 }
+
+const { data: countData } = await useFetch<{ count: number }>('/api/town-count')
 
 const town = ref<TownResult | null>(null)
 const trivia = ref<string[]>([])
 const drawLoading = ref(false)
 const triviaLoading = ref(false)
 const triviaError = ref(false)
+
+const subtitle = computed(() => {
+  const n = countData.value?.count
+  if (!n) return 'Poznaj ciekawe miejsca w Polsce'
+  return `Wylosuj jedną z ${n.toLocaleString('pl-PL')} miejscowości w Polsce`
+})
 
 async function drawTown() {
   drawLoading.value = true
@@ -26,7 +34,7 @@ async function drawTown() {
     triviaLoading.value = true
     try {
       const result = await $fetch<{ trivia: string[] }>('/api/trivia', {
-        query: { town: town.value.nazwa },
+        query: { town: town.value.nazwa, region: town.value.region },
       })
       trivia.value = result.trivia
     } catch {
@@ -42,7 +50,7 @@ async function drawTown() {
   <div class="page">
     <header class="hero">
       <h1>Losowe Miasto</h1>
-      <p class="subtitle">Poznaj ciekawe miejsca w Polsce</p>
+      <p class="subtitle">{{ subtitle }}</p>
     </header>
 
     <button class="draw-btn" :disabled="drawLoading || triviaLoading" @click="drawTown">
@@ -52,7 +60,7 @@ async function drawTown() {
     <Transition name="fade">
       <article v-if="town" class="card">
         <h2 class="town-name">{{ town.nazwa }}</h2>
-        <span class="region-badge">woj. {{ town.wojewodztwo }}</span>
+        <span class="region-badge">woj. {{ town.region }}</span>
 
         <div v-if="triviaLoading" class="trivia-skeleton">
           <div v-for="i in 3" :key="i" class="skeleton-line" />

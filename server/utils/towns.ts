@@ -6,25 +6,6 @@ export interface Town {
   nazwa: string
 }
 
-const regionNames: Record<string, string> = {
-  '02': 'dolnośląskie',
-  '04': 'kujawsko-pomorskie',
-  '06': 'lubelskie',
-  '08': 'lubuskie',
-  '10': 'łódzkie',
-  '12': 'małopolskie',
-  '14': 'mazowieckie',
-  '16': 'opolskie',
-  '18': 'podkarpackie',
-  '20': 'podlaskie',
-  '22': 'pomorskie',
-  '24': 'śląskie',
-  '26': 'świętokrzyskie',
-  '28': 'warmińsko-mazurskie',
-  '30': 'wielkopolskie',
-  '32': 'zachodniopomorskie',
-}
-
 let towns: Town[] | null = null
 
 function loadTowns(): Town[] {
@@ -46,16 +27,16 @@ function loadTowns(): Town[] {
   return towns
 }
 
+export function getTownCount(): number {
+  return loadTowns().length
+}
+
 export function getRandomTown() {
   const all = loadTowns()
-  const town = all[Math.floor(Math.random() * all.length)]
+  const town = all[Math.floor(Math.random() * all.length)]!
   return {
     nazwa: town.nazwa,
     woj: town.woj,
-    wojewodztwo: regionNames[town.woj] ?? town.woj,
+    region: getRegionName(town.woj),
   }
-}
-
-export function getRegionName(woj: string): string {
-  return regionNames[woj] ?? woj
 }
