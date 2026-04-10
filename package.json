@@ -2,6 +2,12 @@
   "name": "random-town-charades",
   "type": "module",
   "private": true,
+  "license": "CC-BY-NC-4.0",
+  "author": "ifmcjthenknczny",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ifmcjthenknczny/random-town-trivia"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
