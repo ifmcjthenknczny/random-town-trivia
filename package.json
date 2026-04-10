@@ -1,0 +1,22 @@
+{
+  "name": "random-town-charades",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@google/genai": "^1.49.0",
+    "nuxt": "^4.4.2",
+    "vue": "^3.5.32",
+    "vue-router": "^5.0.4",
+    "wikipedia": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0"
+  }
+}
