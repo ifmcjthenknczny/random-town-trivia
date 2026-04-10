@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-
 export interface Town {
   woj: string
   nazwa: string
@@ -8,11 +5,13 @@ export interface Town {
 
 let towns: Town[] | null = null
 
-function loadTowns(): Town[] {
+async function loadTowns(): Promise<Town[]> {
   if (towns) return towns
 
-  const csvPath = resolve(process.cwd(), 'app/data/SIMC_Urzedowy_2026-04-10_filtered.csv')
-  const raw = readFileSync(csvPath, 'utf-8')
+  // server/assets/ is bundled by Nitro and available via useStorage('assets:server')
+  const raw = await useStorage('assets:server').getItem<string>('SIMC_Urzedowy_2026-04-10_filtered.csv')
+  if (!raw) throw new Error('[towns] CSV asset not found in server/assets/')
+
   const lines = raw.split('\n').filter(Boolean)
 
   towns = lines.slice(1).map((line) => {
@@ -27,16 +26,15 @@ function loadTowns(): Town[] {
   return towns
 }
 
-export function getTownCount(): number {
-  return loadTowns().length
+export async function getTownCount(): Promise<number> {
+  return (await loadTowns()).length
 }
 
-export function getRandomTown() {
-  const all = loadTowns()
+export async function getRandomTown() {
+  const all = await loadTowns()
   const town = all[Math.floor(Math.random() * all.length)]!
   return {
     nazwa: town.nazwa,
-    woj: town.woj,
     region: getRegionName(town.woj),
   }
 }

@@ -1,3 +1,3 @@
-export default defineEventHandler(() => {
-  return { count: getTownCount() }
+export default defineEventHandler(async () => {
+  return { count: await getTownCount() }
 })

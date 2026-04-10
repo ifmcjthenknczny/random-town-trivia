@@ -14,9 +14,9 @@ const triviaLoading = ref(false)
 const triviaError = ref(false)
 
 const subtitle = computed(() => {
+  const FALLBACK = 'Poznaj ciekawe miejsca w Polsce'
   const n = countData.value?.count
-  if (!n) return 'Poznaj ciekawe miejsca w Polsce'
-  return `Wylosuj jedną z ${n.toLocaleString('pl-PL')} miejscowości w Polsce`
+  return n ? `Wylosuj jedną z ${n.toLocaleString('pl-PL')} miejscowości w Polsce` : FALLBACK
 })
 
 async function drawTown() {
@@ -53,7 +53,7 @@ async function drawTown() {
       <p class="subtitle">{{ subtitle }}</p>
     </header>
 
-    <button class="draw-btn" :disabled="drawLoading || triviaLoading" @click="drawTown">
+    <button class="draw-btn" :disabled="drawLoading" @click="drawTown">
       {{ drawLoading ? 'Losuję…' : 'Wylosuj' }}
     </button>
 

@@ -24,8 +24,10 @@ server/
     random-town.get.ts   # draws a random town
     trivia.get.ts        # fetches Wikipedia + generates trivia
     town-count.get.ts    # returns total number of loaded localities
+  assets/
+    SIMC_Urzedowy_*.csv  # filtered TERYT dataset — bundled by Nitro, available on Vercel
   utils/
-    towns.ts             # CSV loader (lazy, cached in memory)
+    towns.ts             # CSV loader (lazy, cached in memory via useStorage)
     regions.ts           # voivodeship code → name mapping
     wikipedia.ts         # MediaWiki API with disambiguation fallback
     trivia.ts            # Gemini prompt + JSON parsing
@@ -33,7 +35,7 @@ app/
   pages/
     index.vue            # main page
   data/
-    SIMC_Urzedowy_*.csv  # filtered TERYT dataset (WOJ + NAZWA columns)
+    SIMC_Urzedowy_*.csv  # source CSV (also kept here for reference / scripts)
 ```
 
 ## Setup
